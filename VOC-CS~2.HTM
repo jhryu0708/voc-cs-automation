@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VoC & CS 업무 자동화 시스템 — Meissa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F4F6F6;       /* cool light neutral */
+    --paper2:#EAEEEE;
+    --card:#FCFDFD;
+    --ink:#16201F;         /* near-black cool */
+    --ink2:#4D5856;        /* cool grey */
+    --muted:#7E8A88;
+    --line:#DEE5E4;
+    --line2:#CDD6D5;
+    --clay:#0C9DB8;        /* Meissa teal */
+    --clay-soft:#A9DEE8;
+    --clay-bg:#DCF0F4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Pretendard','Apple SD Gothic Neo',system-ui,sans-serif;
+    color:var(--ink);background:var(--paper);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Newsreader',Georgia,'Times New Roman',serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .clay{color:var(--clay)}
+
+  /* divider line accent */
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+
+  /* ---------- HERO ---------- */
+  header{padding:80px 0 46px;border-bottom:1px solid var(--line)}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.02em;
+    color:var(--ink2);margin-bottom:26px}
+  .kicker .d{width:7px;height:7px;border-radius:50%;background:var(--clay)}
+  h1{font-family:'Newsreader',Georgia,serif;font-weight:500;
+    font-size:clamp(34px,6vw,68px);line-height:1.04;letter-spacing:-.015em}
+  h1 em{font-style:italic;color:var(--clay)}
+  header p{max-width:600px;margin:24px 0 0;color:var(--ink2);font-size:clamp(16px,1.9vw,19px)}
+  .stat-row{display:flex;gap:48px;flex-wrap:wrap;margin-top:44px}
+  .stat b{font-family:'Newsreader',serif;display:block;font-size:38px;font-weight:500;line-height:1}
+  .stat span{font-size:13px;color:var(--muted);margin-top:7px;display:block}
+
+  section{padding:66px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-num{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);font-weight:600}
+  .sec-title{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(24px,3.4vw,38px);
+    letter-spacing:-.01em;margin:10px 0 8px}
+  .sec-sub{color:var(--ink2);max-width:560px;font-size:15.5px}
+
+  /* ---------- FLYWHEEL ---------- */
+  .flow{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .wheel-stage{position:relative;width:min(440px,86vw);aspect-ratio:1;margin:0 auto}
+  .wheel-stage svg{width:100%;height:100%;overflow:visible}
+  .ring-rot{transform-origin:220px 220px;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .center-core{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:36%;aspect-ratio:1;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--card);border:1px solid var(--line2);text-align:center;padding:12px;
+  }
+  .center-core .lab{font-size:11px;letter-spacing:.14em;color:var(--clay);text-transform:uppercase}
+  .center-core .big{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(15px,2.4vw,20px);margin-top:5px;line-height:1.2}
+  .node{position:absolute;width:106px;transform:translate(-50%,-50%);text-align:center;cursor:pointer}
+  .node .chip{width:50px;height:50px;border-radius:50%;margin:0 auto 7px;
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+    background:var(--card);border:1px solid var(--line2);transition:.2s}
+  .node:hover .chip,.node.active .chip{background:var(--clay);border-color:var(--clay);transform:scale(1.08)}
+  .node:hover .chip .e,.node.active .chip .e{filter:grayscale(1) brightness(3)}
+  .node .nt{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .node .ns{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+  .detail .step-n{font-family:'Newsreader',serif;font-size:15px;color:var(--clay)}
+  .detail h3{font-family:'Newsreader',serif;font-weight:500;font-size:26px;margin:6px 0 12px}
+  .detail p{color:var(--ink2);font-size:15.5px;line-height:1.65}
+  .detail .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+  .detail .mini button{font-size:12px;color:var(--ink2);background:var(--paper2);border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;cursor:pointer;transition:.15s}
+  .detail .mini button:hover,.detail .mini button.on{background:var(--clay-bg);border-color:var(--clay-soft);color:var(--clay)}
+
+  /* ---------- CADENCE ---------- */
+  .cad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+  .cad-col{padding:26px 24px;border-right:1px solid var(--line)}
+  .cad-col:last-child{border-right:0}
+  .col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+  .col-head .lbl{font-family:'Newsreader',serif;font-size:20px;font-weight:500}
+  .col-head .cnt{font-size:12px;color:var(--muted)}
+  .col-head .lbl .sub{display:block;font-family:'Pretendard';font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:3px}
+  .task{padding:15px 0;border-top:1px solid var(--line)}
+  .task .time{font-size:12px;color:var(--clay);font-weight:600;margin-bottom:4px}
+  .task h4{font-size:15px;font-weight:600;margin-bottom:4px}
+  .task p{font-size:13px;color:var(--ink2);line-height:1.55}
+  .task .flag{display:inline-block;margin-top:9px;margin-right:6px;font-size:11px;font-weight:500;
+    padding:3px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);background:var(--paper2)}
+  .flag.warn{color:#9a5a2b;background:#F6ECDD;border-color:#E8D3B5}
+  .flag.improve{color:#3f6b4a;background:#E7F0E8;border-color:#CADFCD}
+  .flag.new{color:var(--clay);background:var(--clay-bg);border-color:var(--clay-soft)}
+
+  /* ---------- TIMELINE ---------- */
+  .clock-track{border-left:1px solid var(--line2);margin-left:6px;padding-left:28px}
+  .clk{position:relative;padding:0 0 26px}
+  .clk:last-child{padding-bottom:0}
+  .clk::before{content:"";position:absolute;left:-34px;top:5px;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--clay)}
+  .clk .t{font-family:'Newsreader',serif;font-size:18px}
+  .clk .d{font-size:13.5px;color:var(--ink2);margin-top:2px}
+
+  footer{padding:46px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2)}
+  .legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .flow{grid-template-columns:1fr;gap:28px}
+    .cad-grid{grid-template-columns:1fr}
+    .cad-col{border-right:0;border-bottom:1px solid var(--line)}
+    .cad-col:last-child{border-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker"><span class="d"></span> Meissa · VoC &amp; CS Operations</div>
+    <h1 class="serif">VoC &amp; CS 업무 자동화,<br><em>하나의 순환</em>으로.</h1>
+    <p>수집부터 제품 개선까지 일곱 단계가 매일·매주·분기로 돌아갑니다. 사람이 판단할 것만 남기고, 반복은 시스템에 맡깁니다.</p>
+    <div class="stat-row">
+      <div class="stat"><b>7</b><span>순환 단계</span></div>
+      <div class="stat"><b>8</b><span>자동화 작업</span></div>
+      <div class="stat"><b>3</b><span>실행 주기</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== FLYWHEEL ===== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">The Loop</div>
+      <div class="sec-title serif">돌아가는 운영 엔진</div>
+      <div class="sec-sub">단계를 누르면 그 단계를 돌리는 자동화가 보입니다.</div>
+    </div>
+
+    <div class="flow">
+      <div class="wheel-stage">
+        <svg viewBox="0 0 440 440" aria-hidden="true">
+          <circle cx="220" cy="220" r="165" fill="none" stroke="#D6D0C2" stroke-width="1"/>
+          <g class="ring-rot">
+            <circle cx="220" cy="220" r="165" fill="none" stroke="#0C9DB8" stroke-width="1.4"
+              stroke-dasharray="2 10" stroke-linecap="round" opacity=".8"/>
+            <circle cx="220" cy="55" r="3.5" fill="#0C9DB8"/>
+          </g>
+        </svg>
+        <div class="center-core">
+          <div class="lab">Core</div>
+          <div class="big serif">제품 개선<br>의사결정</div>
+        </div>
+        <div class="node" data-i="0"></div>
+        <div class="node" data-i="1"></div>
+        <div class="node" data-i="2"></div>
+        <div class="node" data-i="3"></div>
+        <div class="node" data-i="4"></div>
+        <div class="node" data-i="5"></div>
+        <div class="node" data-i="6"></div>
+      </div>
+
+      <div class="detail" id="detail"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule"/>
+
+<!-- ===== CADENCE ===== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">Cadence</div>
+      <div class="sec-title serif">주기별 자동화 작업</div>
+      <div class="sec-sub">매일 돌리는 것, 매주 마감하는 것, 분기마다 종합하는 것.</div>
+    </div>
+
+    <div class="cad-grid">
+      <div class="cad-col">
+        <div class="col-head"><span class="lbl serif"><span class="sub">Daily</span>매일</span><span class="cnt">3 작업</span></div>
+        <div class="task">
+          <div class="time">🌅 매일 아침</div>
+          <h4>VoC &amp; CS 모닝 브리핑</h4>
+          <p>전일 채널톡·CS 이슈를 요약해 하루를 엽니다.</p>
+          <span class="flag warn">검수 필요 · 할루시네이션 점검</span>
+          <span class="flag improve">개선: 월요일엔 금·토·일 포함</span>
+        </div>
+        <div class="task">
+          <div class="time">🕡 저녁 18:30</div>
+          <h4>채널 요약</h4>
+          <p>#channel-talk_platform · #team-cs 당일 내용을 요약합니다.</p>
+        </div>
+        <div class="task">
+          <div class="time">🕙 아침 10:00</div>
+          <h4>미학습 스킬 학습</h4>
+          <p>요약 중 아직 학습되지 않은 스킬을 자동 학습시킵니다.</p>
+        </div>
+      </div>
+
+      <div class="cad-col">
+        <div class="col-head"><span class="lbl serif"><span class="sub">Weekly</span>매주</span><span class="cnt">3 작업</span></div>
+        <div class="task">
+          <div class="time">🗓️ 금요일 21:00</div>
+          <h4>노션 VoC &amp; CS 데이터 기입</h4>
+          <p>한 주간의 VoC·CS 데이터를 노션 DB에 기록합니다.</p>
+        </div>
+        <div class="task">
+          <div class="time">🗓️ 토요일 14:00</div>
+          <h4>위클리 리포트 추출</h4>
+          <p>노션에서 주간 리포트를 자동 생성·추출합니다.</p>
+        </div>
+        <div class="task">
+          <div class="time">🧩 주간</div>
+          <h4>issue-product 요약</h4>
+          <p>제품 이슈 채널을 함께 요약해 개선 흐름에 연결합니다.</p>
+          <span class="flag new">추가 예정</span>
+        </div>
+      </div>
+
+      <div class="cad-col">
+        <div class="col-head"><span class="lbl serif"><span class="sub">Quarterly</span>분기</span><span class="cnt">2 작업</span></div>
+        <div class="task">
+          <div class="time">📈 분기마다</div>
+          <h4>채널톡 &amp; CS 리포트 분석</h4>
+          <p>분기 리포트를 추출하고 추이·흐름·개선 제안을 도출합니다.</p>
+        </div>
+        <div class="task">
+          <div class="time">🎯 분기마다</div>
+          <h4>VoC 우선순위 회의 자료</h4>
+          <p>우선순위 회의를 위한 데이터 자료를 자동 구성합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule"/>
+
+<!-- ===== TIMELINE ===== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">A Day in the Loop</div>
+      <div class="sec-title serif">자동화 타임라인</div>
+    </div>
+    <div class="clock-track">
+      <div class="clk"><div class="t serif">10:00 · 아침</div><div class="d">미학습 스킬 학습 + VoC·CS 모닝 브리핑(검수)</div></div>
+      <div class="clk"><div class="t serif">18:30 · 저녁</div><div class="d">#channel-talk_platform · #team-cs 당일 요약</div></div>
+      <div class="clk"><div class="t serif">금 21:00</div><div class="d">노션에 주간 VoC·CS 데이터 기입</div></div>
+      <div class="clk"><div class="t serif">토 14:00</div><div class="d">노션 위클리 리포트 추출</div></div>
+      <div class="clk"><div class="t serif">분기</div><div class="d">리포트 추출·추이 분석 → VoC 우선순위 회의 자료</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="legend">
+      <span><i style="background:#9a5a2b"></i> 검수 필요</span>
+      <span><i style="background:#3f6b4a"></i> 개선 항목</span>
+      <span><i style="background:var(--clay)"></i> 추가 예정</span>
+    </div>
+    Meissa · VoC &amp; CS 업무 자동화 시스템 · 류지형
+  </div>
+</footer>
+
+<script>
+  const steps = [
+    {ico:"📥", t:"수집", s:"COLLECT", d:"#channel-talk_platform · #team-cs 채널과 채널톡에서 들어오는 모든 VoC·CS 문의를 한곳에 모읍니다.", tags:["채널톡","#team-cs"]},
+    {ico:"📝", t:"요약", s:"SUMMARIZE", d:"매일 저녁 18:30 채널 요약과 매일 아침 모닝 브리핑으로 핵심만 압축합니다.", tags:["저녁 18:30","아침 브리핑"]},
+    {ico:"🧠", t:"학습", s:"LEARN", d:"매일 아침 10:00, 요약 중 미학습 스킬을 자동 학습시켜 응대 품질을 끌어올립니다.", tags:["아침 10:00"]},
+    {ico:"🗂️", t:"기록", s:"RECORD", d:"매주 금요일 21:00, 한 주간의 VoC·CS 데이터를 노션 DB에 정리·기록합니다.", tags:["금 21:00","Notion"]},
+    {ico:"📊", t:"리포트", s:"REPORT", d:"매주 토요일 14:00 위클리 리포트와 분기 리포트로 운영 현황을 가시화합니다.", tags:["토 14:00","분기"]},
+    {ico:"🔎", t:"분석·제안", s:"ANALYZE", d:"분기마다 추이·흐름을 분석하고 개선 제안과 VoC 우선순위 회의 자료를 만듭니다.", tags:["분기 분석","우선순위 회의"]},
+    {ico:"🚀", t:"개선", s:"IMPROVE", d:"분석 결과가 제품 개선·개발 의사결정으로 이어지고, 다시 수집 단계로 순환합니다.", tags:["제품 개선","→ 수집"]}
+  ];
+  const stage = document.querySelector('.wheel-stage');
+  const nodes = [...document.querySelectorAll('.node')];
+  function place(){
+    const w = stage.clientWidth, c = w/2, rad = w*0.375;
+    nodes.forEach((n,i)=>{
+      const ang = (-90 + i*(360/steps.length)) * Math.PI/180;
+      n.style.left = (c + rad*Math.cos(ang))+'px';
+      n.style.top  = (c + rad*Math.sin(ang))+'px';
+    });
+  }
+  function select(i){
+    nodes.forEach(n=>n.classList.remove('active'));
+    nodes[i].classList.add('active');
+    const st = steps[i];
+    document.getElementById('detail').innerHTML =
+      `<div class="step-n">${String(i+1).padStart(2,'0')} · ${st.s}</div>
+       <h3 class="serif">${st.ico} ${st.t}</h3>
+       <p>${st.d}</p>
+       <div class="mini">${st.tags.map(t=>`<button>${t}</button>`).join('')}</div>`;
+  }
+  nodes.forEach((n,i)=>{
+    const st = steps[i];
+    n.innerHTML = `<div class="chip"><span class="e">${st.ico}</span></div><div class="nt">${st.t}</div><div class="ns">${st.s}</div>`;
+    n.addEventListener('mouseenter',()=>select(i));
+    n.addEventListener('click',()=>select(i));
+  });
+  place(); select(0);
+  window.addEventListener('resize', place);
+
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
